@@ -1,0 +1,90 @@
+:root {
+  /* Fonts */
+  --font-display: 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter Variable', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Strict Type Scale */
+  --t-xs: 12px;
+  --t-sm: 14px;
+  --t-md: 16px;
+  --t-lg: 20px;
+  --t-xl: 24px;
+  --t-2xl: 32px;
+  --t-3xl: 40px;
+
+  /* Strict 8px Spacing Grid */
+  --s-05: 4px;
+  --s-1: 8px;
+  --s-2: 16px;
+  --s-3: 24px;
+  --s-4: 32px;
+  --s-6: 48px;
+  --s-8: 64px;
+
+  /* Radii */
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+
+  /* Single Sharp Accent: Deep Emerald (Zero Purple, Zero Decorative Gradients) */
+  --accent: #0F766E;
+  --accent-hover: #115E59;
+  --accent-soft: #F0FDFA;
+  --accent-border: #99F6E4;
+  --accent-fg: #FFFFFF;
+
+  /* Semantic Status (used sparingly) */
+  --warn: #B45309;
+  --warn-soft: #FFFBEB;
+  --warn-border: #FDE68A;
+  --danger: #B91C1C;
+  --danger-soft: #FEF2F2;
+  --danger-border: #FECACA;
+
+  /* Light Mode Neutrals */
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-subtle: #F1F5F9;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --text: #0F172A;
+  --text-muted: #475569;
+  --text-subtle: #64748B;
+
+  /* Layered Hairline Depth */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 4px 16px rgba(15, 23, 42, 0.08), 0 12px 32px rgba(15, 23, 42, 0.08);
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur: 150ms;
+}
+
+[data-theme="dark"] {
+  --bg: #09090B;
+  --surface: #18181B;
+  --surface-subtle: #202024;
+  --border: #27272A;
+  --border-strong: #3F3F46;
+  --text: #FAFAFA;
+  --text-muted: #A1A1AA;
+  --text-subtle: #71717A;
+
+  --accent: #0F766E;
+  --accent-hover: #0D9488;
+  --accent-soft: rgba(15, 118, 110, 0.16);
+  --accent-border: rgba(20, 184, 166, 0.35);
+
+  --warn: #F59E0B;
+  --warn-soft: rgba(180, 83, 9, 0.18);
+  --warn-border: rgba(245, 158, 11, 0.35);
+  --danger: #EF4444;
+  --danger-soft: rgba(185, 28, 28, 0.18);
+  --danger-border: rgba(239, 68, 68, 0.35);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.35), 0 8px 20px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5), 0 16px 40px rgba(0, 0, 0, 0.4);
+}

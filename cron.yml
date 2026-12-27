@@ -1,0 +1,32 @@
+name: Autonomous Acquisition Cron
+
+on:
+  schedule:
+    # Runs every hour (free on GitHub Actions)
+    - cron: '15 * * * *'
+  workflow_dispatch:
+    inputs:
+      job:
+        description: 'Job to run (tick, discover, outreach, inbound, closing, pricing, compliance)'
+        required: true
+        default: 'tick'
+
+jobs:
+  run-agents:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Acquisition OS Cron Endpoint
+        env:
+          APP_BASE_URL: ${{ secrets.APP_BASE_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          JOB_NAME: ${{ github.event.inputs.job || 'tick' }}
+        run: |
+          if [ -z "$APP_BASE_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "Set APP_BASE_URL and CRON_SECRET in GitHub Repository Secrets first."
+            exit 1
+          fi
+          curl --fail-with-body -sS -X POST \
+            -H "Authorization: Bearer ${CRON_SECRET}" \
+            -H "Content-Type: application/json" \
+            -d '{}' \
+            "${APP_BASE_URL%/}/api/cron/${JOB_NAME}"
